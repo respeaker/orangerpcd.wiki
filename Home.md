@@ -370,39 +370,62 @@ You need check whether has updated version.
 ```sh
 	{"jsonrpc": "2.0","id": 20,"method":"call","params": ["ac99b0053ac9c40a4df82ce8e7c61b1a","/system","check",{}] }
 ```
-you will receive three cases.
+you will receive four cases.
+
 1, check failed, it means your network cannt visit amazon web service.
 
 ```sh
-{"jsonrpc":"2.0","id":20,"result":{"results":"check failed"}}
+	{"jsonrpc":"2.0","id":12,"result":{"results":[[],{"status":"error","current_version":"v0.9.99","latest_version":""}]}}
 ```
 
 2,no update, It means you firmware is latest or you skip this version
 
 ```sh
-{"jsonrpc":"2.0","id":20,"result":{"results":"no update"}}
+{
+    "jsonrpc": "2.0",
+    "id": 12,
+    "result": {
+        "results": [
+            [],
+            {
+                "status": "skiped",
+                "current_version": "v0.9.99",
+                "latest_version": "v1.0.00"
+            }
+        ]
+    }
+}
 ```
 
 3,latest is available, you can update this version or skip it.
 ```sh
 {
     "jsonrpc": "2.0",
-    "id": 20,
+    "id": 12,
     "result": {
-        "results": {
-            "md5sum": "f11d83432f3238ed12d8106eeea782fb",
-            "version": "v1.0.00",
-            "changelog": [
-                "1,sfdasfasdfasfd",
-                "2,fasdfasdfasdfasdf",
-                "3,fasfdasdfasdfasfdasd",
-                "4,fasfasfssfasfa"
-            ]
-        }
+        "results": [
+            {
+                "md5sum": "f11d83432f3238ed12d8106eeea782fb",
+                "changelog": [
+                    "1,sfdasfasdfasfd",
+                    "2,fasdfasdfasdfasdf",
+                    "3,fasfdasdfasdfasfdasd",
+                    "4,fasfasfssfasfa"
+                ],
+                "latest_version": "v1.0.00"
+            },
+            {
+                "status": "ok",
+                "current_version": "v0.9.99"
+            }
+        ]
     }
 }
 ```
-
+4, checking, you need check  again
+```sh
+	{"jsonrpc":"2.0","id":12,"result":{"results":[[],{"status":"checking","current_version":"v0.9.99","latest_version":""}]}}
+```
 
 You also can check  the current firmware .
 ```sh
@@ -523,19 +546,19 @@ you will receive three cases.
 1, you will receive download progress, and the full is 100
 
 ```sh
-{"jsonrpc":"2.0","id":21,"result":{"results":"6"}}
+{"jsonrpc":"2.0","id":12,"result":{"results":[{"progress":"92","status":"downloading"}]}}
 ```
 
 2, download is 100, and md5sum is right
 
 ```sh
-{"jsonrpc":"2.0","id":21,"result":{"results":"download success"}}
+{"jsonrpc":"2.0","id":12,"result":{"results":[{"progress":"100","status":"ok"}]}}
 ```
 
 3, download error, or md5sum is wrong
 
 ```sh
-{"jsonrpc":"2.0","id":12,"result":{"results":"download failed"}}
+{"jsonrpc":"2.0","id":12,"result":{"results":[{"progress":"100","status":"error"}]}}
 ```
 The results number is the upgrading status, the full download process is 100, and the next is system uprade. But the system is offline. you need wait the board online.
 
